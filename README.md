@@ -73,12 +73,6 @@ This is the standard medallion split: **Bronze is source-aligned, Silver is enti
 * **Gold — business view** (`playback_health_hourly`), still showing each provider's contribution
   (`csv_events`, `json_events`).
 
-### Why schemas `bronze / silver / gold / ops` (not `media53_*`)
-
-Environments (dev / test / prod) are separated by **catalog**, not by schema prefix: the same code runs against
-`dev_catalog.silver.playback_events` and `prod_catalog.silver.playback_events`. The prefix added noise, so it was
-removed. `ops` keeps operational evidence and config together; permissions can still be granted per table.
-
 ## 3. Every table explained
 
 Catalog: `gurram_charan`. Every table and view also carries a Unity Catalog **comment** (visible in Catalog Explorer).
