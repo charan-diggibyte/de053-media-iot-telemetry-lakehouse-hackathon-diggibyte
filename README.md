@@ -264,13 +264,3 @@ search, AI record explanation, AI assistant, review receipt `a0d75804-5817-40ef-
 * **CI/CD:** add GitHub Actions running unit tests, `bundle validate`, and deploy to dev/test/prod catalogs.
 * **Scale:** proven for correctness under controlled faults, not throughput; load-test before a pilot.
 
-## 11. Source control
-
-GitHub repository: **`de053-media-iot-telemetry-lakehouse-hackathon-diggibyte`**. `.gitattributes` keeps the
-sample files byte-exact (their SHA-256 is part of the source contract), and `.databricks/` (local bundle cache) is
-ignored. Bundle deployment state lives in the workspace, so a fresh clone deploys to the same job and pipeline.
-
-## 12. Cost and clean-up
-
-Serverless SQL, serverless pipeline, app compute and AI calls each cost money. Stop the app when not demoing:
-`databricks apps stop de053-gurram-playback-control -p diggibyte-hackathon-gurram-charan`.
