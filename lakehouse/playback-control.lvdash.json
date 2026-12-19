@@ -303,10 +303,18 @@
                   "fieldName": "value",
                   "displayName": "Lines received",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#0B1F33",
-                    "fontSize": 34
+                    "color": "#38BDF8",
+                    "fontSize": 40
                   }
                 }
               },
@@ -351,10 +359,18 @@
                   "fieldName": "value",
                   "displayName": "Trusted readings",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#16A34A",
-                    "fontSize": 34
+                    "color": "#22C55E",
+                    "fontSize": 40
                   }
                 }
               },
@@ -399,10 +415,18 @@
                   "fieldName": "value",
                   "displayName": "Held back for review",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#D97706",
-                    "fontSize": 34
+                    "color": "#F59E0B",
+                    "fontSize": 40
                   }
                 }
               },
@@ -447,10 +471,18 @@
                   "fieldName": "value",
                   "displayName": "Unusually slow readings",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#DC2626",
-                    "fontSize": 34
+                    "color": "#F87171",
+                    "fontSize": 40
                   }
                 }
               },
@@ -495,10 +527,18 @@
                   "fieldName": "value",
                   "displayName": "Files reconciled",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#2563EB",
-                    "fontSize": 34
+                    "color": "#60A5FA",
+                    "fontSize": 40
                   }
                 }
               },
@@ -543,10 +583,18 @@
                   "fieldName": "value",
                   "displayName": "Quality checks failed",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#0D9488",
-                    "fontSize": 34
+                    "color": "#2DD4BF",
+                    "fontSize": 40
                   }
                 }
               },
@@ -1025,10 +1073,18 @@
                   "fieldName": "value",
                   "displayName": "Job runs",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#0B1F33",
-                    "fontSize": 34
+                    "color": "#38BDF8",
+                    "fontSize": 40
                   }
                 }
               },
@@ -1073,10 +1129,18 @@
                   "fieldName": "value",
                   "displayName": "Published",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#16A34A",
-                    "fontSize": 34
+                    "color": "#22C55E",
+                    "fontSize": 40
                   }
                 }
               },
@@ -1121,10 +1185,18 @@
                   "fieldName": "value",
                   "displayName": "Stopped safely",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#DC2626",
-                    "fontSize": 34
+                    "color": "#F87171",
+                    "fontSize": 40
                   }
                 }
               },
@@ -1169,10 +1241,18 @@
                   "fieldName": "value",
                   "displayName": "Safe replays",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#2563EB",
-                    "fontSize": 34
+                    "color": "#60A5FA",
+                    "fontSize": 40
                   }
                 }
               },
@@ -1960,10 +2040,18 @@
                   "fieldName": "value",
                   "displayName": "Slow-playback alerts",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#DC2626",
-                    "fontSize": 34
+                    "color": "#F87171",
+                    "fontSize": 40
                   }
                 }
               },
@@ -2008,10 +2096,18 @@
                   "fieldName": "value",
                   "displayName": "Precision",
                   "formatTemplate": "{{ @formatted }}%",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#16A34A",
-                    "fontSize": 34
+                    "color": "#22C55E",
+                    "fontSize": 40
                   }
                 }
               },
@@ -2056,10 +2152,18 @@
                   "fieldName": "value",
                   "displayName": "Recall",
                   "formatTemplate": "{{ @formatted }}%",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#16A34A",
-                    "fontSize": 34
+                    "color": "#22C55E",
+                    "fontSize": 40
                   }
                 }
               },
@@ -2104,10 +2208,18 @@
                   "fieldName": "value",
                   "displayName": "False alarms",
                   "formatTemplate": "{{ @formatted }}",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
                   "style": {
                     "bold": true,
-                    "color": "#D97706",
-                    "fontSize": 34
+                    "color": "#F59E0B",
+                    "fontSize": 40
                   }
                 }
               },

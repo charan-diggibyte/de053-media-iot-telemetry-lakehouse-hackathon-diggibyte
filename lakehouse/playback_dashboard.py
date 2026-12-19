@@ -10,6 +10,7 @@ DEFAULT_DASHBOARD_ID = "01f1fb7339241843a305e82cdc631b4f"
 DEFAULT_FOLDER = "/Users/siva.c@diggibyte.com/DE-053-media-telemetry/Lakehouse"
 
 GREEN, AMBER, RED, BLUE, TEAL, SLATE, NAVY = "#16A34A", "#D97706", "#DC2626", "#2563EB", "#0D9488", "#64748B", "#0B1F33"
+COUNTER_COLORS = {NAVY: "#38BDF8", GREEN: "#22C55E", AMBER: "#F59E0B", RED: "#F87171", BLUE: "#60A5FA", TEAL: "#2DD4BF"}
 REGION_COLORS = {"Chennai": RED, "Mumbai": TEAL, "Delhi": BLUE}
 STATUS_COLORS = {"SUCCESS": GREEN, "WITH_EXCEPTIONS": AMBER, "FAILED": RED, "CANCELLED": SLATE, "RUNNING": BLUE}
 RESULT_COLORS = {"PASS": GREEN, "WARN": AMBER, "FAIL": RED}
@@ -53,9 +54,13 @@ def build(objects, app_url, job_url, notebook_url=""):
             position=dict(zip(("x", "y", "width", "height"), pos))))
 
     def counter(page, key, title, description, select, pos, color, fmt="{{ @formatted }}"):
+        # Mid-tone colours stay readable on both the light and the dark dashboard theme.
         add(page, key, title, description, select, ["value"], pos,
             dict(value=dict(fieldName="value", displayName=title, formatTemplate=fmt,
-                            style=dict(bold=True, color=color, fontSize=34))), "counter")
+                            format=dict(type="number-plain", abbreviation="none",
+                                        decimalPlaces=dict(type="max", places=1)),
+                            style=dict(bold=True, color=COUNTER_COLORS.get(color, color), fontSize=40))),
+            "counter")
 
     def table(page, key, title, description, select, columns, pos):
         add(page, key, title, description, select, [c for c, _ in columns], pos,

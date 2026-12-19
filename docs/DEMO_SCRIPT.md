@@ -1,21 +1,24 @@
-# Demo recording script (about 8 minutes)
+# Demo video script — 3 min 30 s
 
-Record with Teams, OBS or the Windows Snipping Tool (Win + Shift + R). Full screen, browser zoom 100%, signed in
-to Databricks. Open these tabs **before** recording: job, dashboard, app, trace notebook, slides.
-Data is synthetic; say so once at the start.
+Target: about 480 spoken words (about 140 words per minute). Record full screen at 100% browser zoom, signed in to
+Databricks. Use Teams, OBS or Windows Snipping Tool (Win + Shift + R).
 
-| # | Time | Show | Say (short version) |
-| --- | --- | --- | --- |
-| 1 | 0:00 | Slides 1–3 | "Two device providers send playback telemetry. Teams can't tell a glitch from bad data. Playback Control makes the data trustworthy, explains problems and keeps humans in control." |
-| 2 | 0:45 | Slides 4–5 | Architecture. "Bronze is one table per provider, kept exactly as received. Silver conforms both into one trusted shape. Gold is the regional scorecard. Ops holds logs, quality, AI and audit." |
-| 3 | 1:45 | **Job** → Runs tab | Show the four runs: baseline (green), incident (green, with exceptions), missing (red — *expected*: the injected failure), replay. Open the missing run: ingest failed, publish skipped, failure task recorded `MISSING_INPUT`. Optionally click **Run now** (safe replay). |
-| 4 | 2:45 | **Dashboard p1** | "1,451 lines in, 1,440 trusted, 11 held back, 11 unusually slow, 4 of 4 files reconciled, 0 checks failed. Chennai has all 10 stalled devices." Read the AI brief. |
-| 5 | 3:30 | **Dashboard p2–p3** | Run outcomes; where every line of each file went; DQ scorecard (PASS/WARN meaning); exception queue in plain English. |
-| 6 | 4:15 | **Dashboard p4** | z-score explained in one sentence; precision 90.9%, recall 100%, 1 false alarm; the evidence the AI was given. |
-| 7 | 5:00 | **App → Overview** | Verdict banner, data-flow strip, region chart, AI brief, DQ table. |
-| 8 | 5:30 | **App → Exception desk** | Search `incident.csv:123` → raw line, plain-English reason, owner. Click **✨ Explain this record with AI**. Tick the box → **Record dry-run review** → show the receipt. "No telemetry changed; only an audit row." |
-| 9 | 6:30 | **App → AI assistant** | Click "Was any data lost or counted twice?" then "Which region needs attention and why?". "Answers come only from live evidence; it can't change data." |
-| 10 | 7:15 | **Notebook** | Cell 4: trace `csv-incident-0004` from `incident.csv` line 6 to Gold Chennai 06:00. Last cell: your audit receipt. |
-| 11 | 7:45 | Slides 14–15 | Limitations and next steps; close: "Trusted numbers. Explainable issues. Safe actions." |
+**Open these tabs before you start, in this order:** slides (slide 4) · job (Runs tab) · dashboard page 1 · app ·
+dashboard page 4. Don't start a job run while recording. Use the runs that are already there.
 
-Tip: the slide speaker notes contain a full narration for every slide.
+| Time | Screen | What you say (read it as written) |
+| --- | --- | --- |
+| **0:00 – 0:25** | Slide 1, then slide 2 | "Hi, I'm Gurram. This is Playback Control, my solution for DE-053. Two device providers send playback telemetry from smart TVs and streaming apps. Today teams check it by hand and can't tell a technical glitch from bad source data. I built a lakehouse that keeps every original record, publishes only trusted numbers, explains problems with statistics and AI, and keeps a human in control. All data is synthetic." |
+| **0:25 – 0:55** | Slide 4 (architecture) | "Bronze keeps the raw lines exactly as received, one table per provider, because each feed has its own format and owner. Silver checks every line and conforms both feeds into one trusted table. Gold is the regional scorecard, published only after a quality gate. Ops holds the run log, quality checks, AI briefs and audit. One Lakeflow job runs it, and it is deployed as code with Asset Bundles." |
+| **0:55 – 1:25** | Job → Runs tab | "Here are the runs. Baseline loaded 1,200 clean readings. The incident batch had injected faults. Its run succeeded with exceptions: trusted data was published and bad records were held back. This red run is my deliberate failure, a missing delivery. Ingest stopped, nothing was published, and the failure was logged as MISSING_INPUT. The last good scorecard stayed. The replays found zero new files, so nothing was counted twice." |
+| **1:25 – 2:05** | Dashboard page 1 | "On the dashboard: 1,451 lines came in, 1,440 are trusted, 11 were held back with a reason, and all four files reconcile, so nothing was lost. No quality check failed. Chennai has all 10 stalled devices in the latest hour. The AI brief summarises the run from stored evidence and recommends a human review of the conflicts first." |
+| **2:05 – 2:50** | App → Exception desk | Type `incident.csv:123` in search. "In the app, an operator finds a held-back line and sees the original text, the rule in plain English and who owns it." Click **✨ Explain this record with AI**. "AI explains it: an exact repeat, counted once." Tick the box, click **Record dry-run review**. "Recording a review writes an audit entry under my name. No telemetry is changed." |
+| **2:50 – 3:15** | App → AI assistant | Click **"Was any data lost or counted twice?"**. "Business users can ask questions in plain English. The answer comes only from live run evidence, with real numbers, and the assistant can't change data." |
+| **3:15 – 3:30** | Dashboard page 4 (or slide 15) | "Anomalies use an explainable z-score against each provider's normal: 90.9% precision and 100% recall on held-out data. Trusted numbers, explainable issues, safe actions. Thank you." |
+
+## If something is slow
+* The AI calls can take 5–10 seconds. Keep talking while the spinner shows.
+* If the app asks for SQL access, approve it before recording.
+* Short on time? Skip the AI-assistant step. The video still runs about 3 minutes.
+
+The slide speaker notes contain a longer narration for a live presentation (about 12 minutes).

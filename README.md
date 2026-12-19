@@ -18,7 +18,7 @@ evidence, and gives operators an app (with an AI assistant) to inspect issues an
 | App: overview, exception desk, AI assistant | [de053-gurram-playback-control](https://de053-gurram-playback-control-7474644116043573.aws.databricksapps.com) |
 | Trace & evidence notebook | [Playback Trace and Audit](https://diggibyte.databricks.com/editor/notebooks/3902531701020608?o=7474644116043573) |
 | Presentation | [`docs/DE-053-Playback-Control.pptx`](docs/DE-053-Playback-Control.pptx) (15 editable slides, speaker notes = recording script) |
-| Demo recording script | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
+| Demo recording script (3½ min) | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 
 ---
 
@@ -264,7 +264,13 @@ search, AI record explanation, AI assistant, review receipt `a0d75804-5817-40ef-
 * **CI/CD:** add GitHub Actions running unit tests, `bundle validate`, and deploy to dev/test/prod catalogs.
 * **Scale:** proven for correctness under controlled faults, not throughput; load-test before a pilot.
 
-## 11. Cost and clean-up
+## 11. Source control
+
+GitHub repository: **`de053-media-iot-telemetry-lakehouse-hackathon-diggibyte`**. `.gitattributes` keeps the
+sample files byte-exact (their SHA-256 is part of the source contract), and `.databricks/` (local bundle cache) is
+ignored. Bundle deployment state lives in the workspace, so a fresh clone deploys to the same job and pipeline.
+
+## 12. Cost and clean-up
 
 Serverless SQL, serverless pipeline, app compute and AI calls each cost money. Stop the app when not demoing:
 `databricks apps stop de053-gurram-playback-control -p diggibyte-hackathon-gurram-charan`.
