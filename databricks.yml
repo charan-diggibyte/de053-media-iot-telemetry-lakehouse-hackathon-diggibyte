@@ -1,0 +1,41 @@
+# Databricks Asset Bundle: deploys the Lakeflow job, its SQL tasks and the ETL pipeline.
+# Run `python .\lakehouse\render_bundle.py` first. It writes the catalog-qualified SQL to bundle_build/.
+bundle:
+  name: de053-playback-control
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment (schemas bronze, silver, gold, ops live inside it)
+  warehouse_id:
+    description: SQL warehouse that runs the SQL job tasks
+  ai_model:
+    description: Approved model used by ai_query for the incident brief
+    default: system.ai.claude-haiku-5-5
+
+include:
+  - resources/*.yml
+
+sync:
+  include:
+    - bundle_build/*.sql
+  exclude:
+    - operator_app/**
+    - lakehouse/**
+    - docs/**
+    - "*.json"
+    - "*.md"
+    - "*.py"
+    - "*.txt"
+    - "*.pptx"
+
+targets:
+  hackathon:
+    default: true
+    mode: production
+    workspace:
+      host: https://diggibyte.databricks.com
+      profile: diggibyte-hackathon-gurram-charan
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: gurram_charan
+      warehouse_id: 8616c885dea35031

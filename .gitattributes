@@ -1,0 +1,4 @@
+* text=auto eol=lf
+lakehouse/samples/** -text
+*.pptx binary
+*.png binary

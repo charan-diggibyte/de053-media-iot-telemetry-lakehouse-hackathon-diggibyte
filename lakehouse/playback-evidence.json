@@ -1,0 +1,789 @@
+{
+  "runs": [
+    {
+      "run_id": "189651503286880",
+      "batch": "baseline",
+      "started_at": "2026-12-19T07:16:03.184Z",
+      "finished_at": "2026-12-19T07:17:47.811Z",
+      "status": "SUCCESS",
+      "stage": "DONE",
+      "category": null,
+      "input_rows": "1200",
+      "accepted": "1200",
+      "quarantined": "0",
+      "duplicates": "0",
+      "conflicts": "0",
+      "new_files": "2",
+      "late_rows": "0",
+      "anomalies": "0",
+      "job_result": "SUCCESS",
+      "tasks": [
+        [
+          "publish",
+          "SUCCESS"
+        ],
+        [
+          "transform",
+          "SUCCESS"
+        ],
+        [
+          "ingest",
+          "SUCCESS"
+        ],
+        [
+          "explain",
+          "SUCCESS"
+        ],
+        [
+          "failure",
+          "EXCLUDED"
+        ]
+      ]
+    },
+    {
+      "run_id": "4195775028610",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:18:06.267Z",
+      "finished_at": "2026-12-19T07:20:09.854Z",
+      "status": "WITH_EXCEPTIONS",
+      "stage": "DONE",
+      "category": "SOURCE_DATA",
+      "input_rows": "251",
+      "accepted": "240",
+      "quarantined": "5",
+      "duplicates": "4",
+      "conflicts": "2",
+      "new_files": "2",
+      "late_rows": "2",
+      "anomalies": "11",
+      "job_result": "SUCCESS",
+      "tasks": [
+        [
+          "publish",
+          "SUCCESS"
+        ],
+        [
+          "transform",
+          "SUCCESS"
+        ],
+        [
+          "ingest",
+          "SUCCESS"
+        ],
+        [
+          "explain",
+          "SUCCESS"
+        ],
+        [
+          "failure",
+          "EXCLUDED"
+        ]
+      ]
+    },
+    {
+      "run_id": "54161258821909",
+      "batch": "missing",
+      "started_at": "2026-12-19T07:20:24.731Z",
+      "finished_at": "2026-12-19T07:20:29.732Z",
+      "status": "FAILED",
+      "stage": "INGEST",
+      "category": "MISSING_INPUT",
+      "input_rows": null,
+      "accepted": null,
+      "quarantined": null,
+      "duplicates": null,
+      "conflicts": null,
+      "new_files": null,
+      "late_rows": null,
+      "anomalies": null,
+      "job_result": "SUCCESS_WITH_FAILURES",
+      "tasks": [
+        [
+          "publish",
+          "UPSTREAM_FAILED"
+        ],
+        [
+          "transform",
+          "UPSTREAM_FAILED"
+        ],
+        [
+          "ingest",
+          "FAILED"
+        ],
+        [
+          "explain",
+          "UPSTREAM_FAILED"
+        ],
+        [
+          "failure",
+          "SUCCESS"
+        ]
+      ]
+    },
+    {
+      "run_id": "862419340394449",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:20:45.472Z",
+      "finished_at": "2026-12-19T07:22:17.456Z",
+      "status": "WITH_EXCEPTIONS",
+      "stage": "DONE",
+      "category": "SOURCE_DATA",
+      "input_rows": "251",
+      "accepted": "240",
+      "quarantined": "5",
+      "duplicates": "4",
+      "conflicts": "2",
+      "new_files": "0",
+      "late_rows": "2",
+      "anomalies": "11",
+      "job_result": "SUCCESS",
+      "tasks": [
+        [
+          "publish",
+          "SUCCESS"
+        ],
+        [
+          "transform",
+          "SUCCESS"
+        ],
+        [
+          "ingest",
+          "SUCCESS"
+        ],
+        [
+          "explain",
+          "SUCCESS"
+        ],
+        [
+          "failure",
+          "EXCLUDED"
+        ]
+      ]
+    },
+    {
+      "run_id": "937299919774994",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:31:39.862Z",
+      "finished_at": "2026-12-19T07:34:48.595Z",
+      "status": "CANCELLED",
+      "stage": "TRANSFORM",
+      "category": "CANCELLED_BY_OPERATOR",
+      "input_rows": null,
+      "accepted": null,
+      "quarantined": null,
+      "duplicates": null,
+      "conflicts": null,
+      "new_files": null,
+      "late_rows": null,
+      "anomalies": null
+    },
+    {
+      "run_id": "305685763490304",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:32:42.430Z",
+      "finished_at": "2026-12-19T07:34:20.696Z",
+      "status": "WITH_EXCEPTIONS",
+      "stage": "DONE",
+      "category": "SOURCE_DATA",
+      "input_rows": "251",
+      "accepted": "240",
+      "quarantined": "5",
+      "duplicates": "4",
+      "conflicts": "2",
+      "new_files": "0",
+      "late_rows": "2",
+      "anomalies": "11"
+    },
+    {
+      "run_id": "406436228726178",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:53:41.201Z",
+      "finished_at": "2026-12-19T07:55:28.846Z",
+      "status": "WITH_EXCEPTIONS",
+      "stage": "DONE",
+      "category": "SOURCE_DATA",
+      "input_rows": "251",
+      "accepted": "240",
+      "quarantined": "5",
+      "duplicates": "4",
+      "conflicts": "2",
+      "new_files": "0",
+      "late_rows": "2",
+      "anomalies": "11"
+    }
+  ],
+  "files": [
+    {
+      "source": "csv",
+      "file_name": "baseline.csv",
+      "batch": "baseline",
+      "first_run_id": "189651503286880",
+      "expected_rows": "600",
+      "observed": "600",
+      "distinct_records": "600",
+      "accepted": "600",
+      "quarantined": "0",
+      "duplicates": "0",
+      "conflicts": "0",
+      "late_rows": "0",
+      "schema_errors": "0",
+      "firmware_rows": "0",
+      "incomplete": "0",
+      "silver_rows": "600",
+      "reconciled": "true"
+    },
+    {
+      "source": "jsonl",
+      "file_name": "baseline.jsonl",
+      "batch": "baseline",
+      "first_run_id": "189651503286880",
+      "expected_rows": "600",
+      "observed": "600",
+      "distinct_records": "600",
+      "accepted": "600",
+      "quarantined": "0",
+      "duplicates": "0",
+      "conflicts": "0",
+      "late_rows": "0",
+      "schema_errors": "0",
+      "firmware_rows": "0",
+      "incomplete": "0",
+      "silver_rows": "600",
+      "reconciled": "true"
+    },
+    {
+      "source": "csv",
+      "file_name": "incident.csv",
+      "batch": "incident",
+      "first_run_id": "4195775028610",
+      "expected_rows": "125",
+      "observed": "125",
+      "distinct_records": "125",
+      "accepted": "120",
+      "quarantined": "2",
+      "duplicates": "2",
+      "conflicts": "1",
+      "late_rows": "1",
+      "schema_errors": "0",
+      "firmware_rows": "0",
+      "incomplete": "1",
+      "silver_rows": "120",
+      "reconciled": "true"
+    },
+    {
+      "source": "jsonl",
+      "file_name": "incident.jsonl",
+      "batch": "incident",
+      "first_run_id": "4195775028610",
+      "expected_rows": "126",
+      "observed": "126",
+      "distinct_records": "126",
+      "accepted": "120",
+      "quarantined": "3",
+      "duplicates": "2",
+      "conflicts": "1",
+      "late_rows": "1",
+      "schema_errors": "1",
+      "firmware_rows": "124",
+      "incomplete": "1",
+      "silver_rows": "120",
+      "reconciled": "true"
+    }
+  ],
+  "bronze": [
+    {
+      "bronze_table": "csv_feed_lines",
+      "lines": "725"
+    },
+    {
+      "bronze_table": "json_feed_lines",
+      "lines": "726"
+    }
+  ],
+  "dq": [
+    {
+      "check_order": "1",
+      "check_type": "SCHEMA",
+      "check_name": "Source structure matches the contract",
+      "records_affected": "1",
+      "status": "WARN",
+      "meaning": "Broken or off-contract lines are quarantined, not loaded."
+    },
+    {
+      "check_order": "2",
+      "check_type": "COMPLETENESS",
+      "check_name": "Required values are present",
+      "records_affected": "2",
+      "status": "WARN",
+      "meaning": "Readings without an ID, device or region are quarantined."
+    },
+    {
+      "check_order": "3",
+      "check_type": "VALIDITY",
+      "check_name": "Values are in an allowed range",
+      "records_affected": "2",
+      "status": "WARN",
+      "meaning": "Unreadable times or out-of-range latency and buffering are quarantined."
+    },
+    {
+      "check_order": "4",
+      "check_type": "UNIQUENESS",
+      "check_name": "Each reading is counted once",
+      "records_affected": "6",
+      "status": "WARN",
+      "meaning": "Repeats are held back. Conflicting repeats never overwrite the original."
+    },
+    {
+      "check_order": "5",
+      "check_type": "UNIQUENESS",
+      "check_name": "Silver has one row per source and event ID",
+      "records_affected": "0",
+      "status": "PASS",
+      "meaning": "Any collision would block publication."
+    },
+    {
+      "check_order": "6",
+      "check_type": "FRESHNESS",
+      "check_name": "Readings arrived on time",
+      "records_affected": "2",
+      "status": "WARN",
+      "meaning": "Late readings are accepted and counted in the hour they happened."
+    },
+    {
+      "check_order": "7",
+      "check_type": "FRESHNESS",
+      "check_name": "Gold includes every ingested file",
+      "records_affected": "0",
+      "status": "PASS",
+      "meaning": "Gold was published after the newest Bronze file."
+    },
+    {
+      "check_order": "8",
+      "check_type": "RECONCILIATION",
+      "check_name": "Every promised line is accounted for",
+      "records_affected": "0",
+      "status": "PASS",
+      "meaning": "Provider row count = lines read = accepted + held back, for every file."
+    },
+    {
+      "check_order": "9",
+      "check_type": "RECONCILIATION",
+      "check_name": "Gold totals equal Silver",
+      "records_affected": "0",
+      "status": "PASS",
+      "meaning": "Published Gold event count equals trusted Silver rows."
+    }
+  ],
+  "gold": [
+    {
+      "region": "Chennai",
+      "event_hour": "2026-12-19T05:00:00.000Z",
+      "events": "402",
+      "csv_events": "201",
+      "json_events": "201",
+      "devices": "100",
+      "avg_ms": "122.62",
+      "p95_ms": "160.0",
+      "late_events": "2",
+      "buffered_events": "139",
+      "stalled_devices": "0",
+      "total_buffer_ms": "4730.0",
+      "buffering_pct": "34.58",
+      "published_by_run_id": "406436228726178"
+    },
+    {
+      "region": "Delhi",
+      "event_hour": "2026-12-19T05:00:00.000Z",
+      "events": "400",
+      "csv_events": "200",
+      "json_events": "200",
+      "devices": "100",
+      "avg_ms": "123.0",
+      "p95_ms": "162.0",
+      "late_events": "0",
+      "buffered_events": "144",
+      "stalled_devices": "0",
+      "total_buffer_ms": "5160.0",
+      "buffering_pct": "36.00",
+      "published_by_run_id": "406436228726178"
+    },
+    {
+      "region": "Mumbai",
+      "event_hour": "2026-12-19T05:00:00.000Z",
+      "events": "400",
+      "csv_events": "200",
+      "json_events": "200",
+      "devices": "100",
+      "avg_ms": "122.95",
+      "p95_ms": "161.0",
+      "late_events": "0",
+      "buffered_events": "144",
+      "stalled_devices": "0",
+      "total_buffer_ms": "5490.0",
+      "buffering_pct": "36.00",
+      "published_by_run_id": "406436228726178"
+    },
+    {
+      "region": "Chennai",
+      "event_hour": "2026-12-19T06:00:00.000Z",
+      "events": "78",
+      "csv_events": "39",
+      "json_events": "39",
+      "devices": "78",
+      "avg_ms": "145.9",
+      "p95_ms": "314.74999999999994",
+      "late_events": "0",
+      "buffered_events": "36",
+      "stalled_devices": "10",
+      "total_buffer_ms": "9820.0",
+      "buffering_pct": "46.15",
+      "published_by_run_id": "406436228726178"
+    },
+    {
+      "region": "Delhi",
+      "event_hour": "2026-12-19T06:00:00.000Z",
+      "events": "80",
+      "csv_events": "40",
+      "json_events": "40",
+      "devices": "80",
+      "avg_ms": "122.15",
+      "p95_ms": "158.0",
+      "late_events": "0",
+      "buffered_events": "31",
+      "stalled_devices": "0",
+      "total_buffer_ms": "1190.0",
+      "buffering_pct": "38.75",
+      "published_by_run_id": "406436228726178"
+    },
+    {
+      "region": "Mumbai",
+      "event_hour": "2026-12-19T06:00:00.000Z",
+      "events": "80",
+      "csv_events": "40",
+      "json_events": "40",
+      "devices": "80",
+      "avg_ms": "123.33",
+      "p95_ms": "160.05",
+      "late_events": "0",
+      "buffered_events": "25",
+      "stalled_devices": "0",
+      "total_buffer_ms": "830.0",
+      "buffering_pct": "31.25",
+      "published_by_run_id": "406436228726178"
+    }
+  ],
+  "evaluation": [
+    {
+      "total": "240",
+      "tp": "10",
+      "fp": "1",
+      "fn": "0",
+      "tn": "229",
+      "excluded": "0",
+      "precision_score": "0.9090909090909091",
+      "recall_score": "1.0"
+    }
+  ],
+  "alerts": [
+    {
+      "event_id": "csv-incident-0004",
+      "source": "csv",
+      "device_id": "csv-tv-004",
+      "region": "Chennai",
+      "latency_ms": "287.0",
+      "expected_anomaly": "1",
+      "mean_ms": "100.22",
+      "sd_ms": "11.75",
+      "z_score": "15.89"
+    },
+    {
+      "event_id": "csv-incident-0019",
+      "source": "csv",
+      "device_id": "csv-tv-019",
+      "region": "Chennai",
+      "latency_ms": "290.0",
+      "expected_anomaly": "1",
+      "mean_ms": "100.22",
+      "sd_ms": "11.75",
+      "z_score": "16.14"
+    },
+    {
+      "event_id": "csv-incident-0040",
+      "source": "csv",
+      "device_id": "csv-tv-040",
+      "region": "Chennai",
+      "latency_ms": "308.0",
+      "expected_anomaly": "1",
+      "mean_ms": "100.22",
+      "sd_ms": "11.75",
+      "z_score": "17.68"
+    },
+    {
+      "event_id": "csv-incident-0076",
+      "source": "csv",
+      "device_id": "csv-tv-076",
+      "region": "Chennai",
+      "latency_ms": "306.0",
+      "expected_anomaly": "1",
+      "mean_ms": "100.22",
+      "sd_ms": "11.75",
+      "z_score": "17.51"
+    },
+    {
+      "event_id": "csv-incident-0102",
+      "source": "csv",
+      "device_id": "csv-tv-102",
+      "region": "Mumbai",
+      "latency_ms": "136.0",
+      "expected_anomaly": "0",
+      "mean_ms": "100.22",
+      "sd_ms": "11.75",
+      "z_score": "3.04"
+    },
+    {
+      "event_id": "csv-incident-0103",
+      "source": "csv",
+      "device_id": "csv-tv-103",
+      "region": "Chennai",
+      "latency_ms": "270.0",
+      "expected_anomaly": "1",
+      "mean_ms": "100.22",
+      "sd_ms": "11.75",
+      "z_score": "14.44"
+    },
+    {
+      "event_id": "jsonl-incident-0004",
+      "source": "jsonl",
+      "device_id": "jsonl-tv-004",
+      "region": "Chennai",
+      "latency_ms": "335.0",
+      "expected_anomaly": "1",
+      "mean_ms": "145.53",
+      "sd_ms": "12.27",
+      "z_score": "15.44"
+    },
+    {
+      "event_id": "jsonl-incident-0019",
+      "source": "jsonl",
+      "device_id": "jsonl-tv-019",
+      "region": "Chennai",
+      "latency_ms": "337.0",
+      "expected_anomaly": "1",
+      "mean_ms": "145.53",
+      "sd_ms": "12.27",
+      "z_score": "15.6"
+    },
+    {
+      "event_id": "jsonl-incident-0040",
+      "source": "jsonl",
+      "device_id": "jsonl-tv-040",
+      "region": "Chennai",
+      "latency_ms": "314.0",
+      "expected_anomaly": "1",
+      "mean_ms": "145.53",
+      "sd_ms": "12.27",
+      "z_score": "13.73"
+    },
+    {
+      "event_id": "jsonl-incident-0076",
+      "source": "jsonl",
+      "device_id": "jsonl-tv-076",
+      "region": "Chennai",
+      "latency_ms": "319.0",
+      "expected_anomaly": "1",
+      "mean_ms": "145.53",
+      "sd_ms": "12.27",
+      "z_score": "14.13"
+    },
+    {
+      "event_id": "jsonl-incident-0103",
+      "source": "jsonl",
+      "device_id": "jsonl-tv-103",
+      "region": "Chennai",
+      "latency_ms": "340.0",
+      "expected_anomaly": "1",
+      "mean_ms": "145.53",
+      "sd_ms": "12.27",
+      "z_score": "15.84"
+    }
+  ],
+  "trace": [
+    {
+      "file_name": "incident.csv",
+      "line_number": "6",
+      "record_id": "241344941c80ae72f32a0130cecfccdb83c409dc2fec083e67d41704015893e2",
+      "raw_line": "csv-incident-0004,csv-tv-004,2026-12-19T06:01:28+00:00,Chennai,287,900,1",
+      "event_id": "csv-incident-0004",
+      "region": "Chennai",
+      "event_hour": "2026-12-19T06:00:00.000Z",
+      "events": "78",
+      "stalled_devices": "10"
+    }
+  ],
+  "exceptions": [
+    {
+      "file_name": "incident.csv",
+      "line_number": "124",
+      "record_id": "1caf75fbdc0e5fbc16a5c04a82df5f0c2ca87d8e0c47d2d96c6d491b4957a1ff",
+      "disposition": "CONFLICT",
+      "reason": "SAME_KEY_DIFFERENT_PAYLOAD",
+      "severity": "HIGH",
+      "check_type": "UNIQUENESS",
+      "plain_english": "Same event ID as an accepted reading but with different values. The original was kept.",
+      "raw_line": "csv-incident-0006,csv-tv-006,2026-12-19T06:09:04+00:00,Mumbai,778,0,0"
+    },
+    {
+      "file_name": "incident.csv",
+      "line_number": "125",
+      "record_id": "0ac36d8b09f0e43e7c50a903e27cb9a02c74a8e6cd426fdbc258b1be51a9bd27",
+      "disposition": "QUARANTINED",
+      "reason": "INVALID_LATENCY",
+      "severity": "HIGH",
+      "check_type": "VALIDITY",
+      "plain_english": "The latency value is not a number or is outside the allowed range.",
+      "raw_line": "csv-bad,csv-tv-008,2026-12-19T06:05:03+00:00,Delhi,invalid,50,0"
+    },
+    {
+      "file_name": "incident.csv",
+      "line_number": "126",
+      "record_id": "63c4f3cad79fac3633df48081eec288e30826ebbb9ff73c64121c9af9b2f7cd3",
+      "disposition": "QUARANTINED",
+      "reason": "MISSING_DEVICE_ID",
+      "severity": "HIGH",
+      "check_type": "COMPLETENESS",
+      "plain_english": "The reading does not say which device sent it.",
+      "raw_line": "csv-missing,,2026-12-19T06:01:10+00:00,Mumbai,82,20,0"
+    },
+    {
+      "file_name": "incident.jsonl",
+      "line_number": "123",
+      "record_id": "731841c862270b1960cf10b09f79286a9b56bafa1a908ecbd664c5532eb13699",
+      "disposition": "CONFLICT",
+      "reason": "SAME_KEY_DIFFERENT_PAYLOAD",
+      "severity": "HIGH",
+      "check_type": "UNIQUENESS",
+      "plain_english": "Same event ID as an accepted reading but with different values. The original was kept.",
+      "raw_line": "{\"event_id\":\"jsonl-incident-0006\",\"device_id\":\"jsonl-tv-006\",\"event_time\":\"2026-12-19T06:08:04+00:00\",\"region\":\"Mumbai\",\"latency_ms\":778,\"buffer_ms\":0,\"expected_anomaly\":0,\"firmware_version\":\"2.1\"}"
+    },
+    {
+      "file_name": "incident.jsonl",
+      "line_number": "124",
+      "record_id": "0e0d0681ed859b2acbb5b71d8e9ad31f004b7640399a236c92c3df51695f5cbd",
+      "disposition": "QUARANTINED",
+      "reason": "INVALID_LATENCY",
+      "severity": "HIGH",
+      "check_type": "VALIDITY",
+      "plain_english": "The latency value is not a number or is outside the allowed range.",
+      "raw_line": "{\"event_id\":\"jsonl-bad\",\"device_id\":\"jsonl-tv-008\",\"event_time\":\"2026-12-19T06:05:24+00:00\",\"region\":\"Delhi\",\"latency_ms\":\"invalid\",\"buffer_ms\":0,\"expected_anomaly\":0,\"firmware_version\":\"2.1\"}"
+    },
+    {
+      "file_name": "incident.jsonl",
+      "line_number": "125",
+      "record_id": "444f387f9c5c125c859bfcdb79034bdbf038a2cb81056963d15dfaa840d6b51b",
+      "disposition": "QUARANTINED",
+      "reason": "MISSING_DEVICE_ID",
+      "severity": "HIGH",
+      "check_type": "COMPLETENESS",
+      "plain_english": "The reading does not say which device sent it.",
+      "raw_line": "{\"event_id\":\"jsonl-missing\",\"device_id\":\"\",\"event_time\":\"2026-12-19T06:07:40+00:00\",\"region\":\"Mumbai\",\"latency_ms\":160,\"buffer_ms\":0,\"expected_anomaly\":0,\"firmware_version\":\"2.1\"}"
+    },
+    {
+      "file_name": "incident.jsonl",
+      "line_number": "126",
+      "record_id": "121c817f5c35537cd8a795462e34b5b086950a82697792de71ebb70fd5edd821",
+      "disposition": "QUARANTINED",
+      "reason": "MALFORMED_JSON",
+      "severity": "HIGH",
+      "check_type": "SCHEMA",
+      "plain_english": "The JSON line is broken or cut off and cannot be read.",
+      "raw_line": "{\"event_id\":\"broken\","
+    },
+    {
+      "file_name": "incident.csv",
+      "line_number": "122",
+      "record_id": "d91028b38b8727de0fed5abb5f338fbd044e09682ffdea6636a5d0da478a1054",
+      "disposition": "DUPLICATE",
+      "reason": "SAME_KEY_SAME_PAYLOAD",
+      "severity": "LOW",
+      "check_type": "UNIQUENESS",
+      "plain_english": "Exact repeat of a reading already accepted. It was not counted twice.",
+      "raw_line": "csv-baseline-0000,csv-tv-000,2026-12-19T05:42:32+00:00,Mumbai,95,0,0"
+    },
+    {
+      "file_name": "incident.csv",
+      "line_number": "123",
+      "record_id": "109144b91e5f4cd83fd07f3f148099e85c93219bc99a92212698dc84b778625a",
+      "disposition": "DUPLICATE",
+      "reason": "SAME_KEY_SAME_PAYLOAD",
+      "severity": "LOW",
+      "check_type": "UNIQUENESS",
+      "plain_english": "Exact repeat of a reading already accepted. It was not counted twice.",
+      "raw_line": "csv-incident-0003,csv-tv-003,2026-12-19T06:02:35+00:00,Mumbai,104,50,0"
+    },
+    {
+      "file_name": "incident.jsonl",
+      "line_number": "121",
+      "record_id": "ba9be60a3d0b035d828da2438e9aef888bc633f7752eef87214b8794f07231e3",
+      "disposition": "DUPLICATE",
+      "reason": "SAME_KEY_SAME_PAYLOAD",
+      "severity": "LOW",
+      "check_type": "UNIQUENESS",
+      "plain_english": "Exact repeat of a reading already accepted. It was not counted twice.",
+      "raw_line": "{\"event_id\":\"jsonl-baseline-0000\",\"device_id\":\"jsonl-tv-000\",\"event_time\":\"2026-12-19T05:43:35+00:00\",\"region\":\"Mumbai\",\"latency_ms\":147,\"buffer_ms\":0,\"expected_anomaly\":0}"
+    },
+    {
+      "file_name": "incident.jsonl",
+      "line_number": "122",
+      "record_id": "a8f17ecad6d549d58f43657d0545bf40cfcd5bdc760b67b81bedc92822ff5db2",
+      "disposition": "DUPLICATE",
+      "reason": "SAME_KEY_SAME_PAYLOAD",
+      "severity": "LOW",
+      "check_type": "UNIQUENESS",
+      "plain_english": "Exact repeat of a reading already accepted. It was not counted twice.",
+      "raw_line": "{\"event_id\":\"jsonl-incident-0003\",\"device_id\":\"jsonl-tv-003\",\"event_time\":\"2026-12-19T06:01:01+00:00\",\"region\":\"Mumbai\",\"latency_ms\":164,\"buffer_ms\":20,\"expected_anomaly\":0,\"firmware_version\":\"2.1\"}"
+    }
+  ],
+  "ai": [
+    {
+      "run_id": "305685763490304",
+      "created_at": "2026-12-19T07:34:12.150Z",
+      "model": "system.ai.claude-haiku-5-5",
+      "evidence": "{\"batch\":\"incident\",\"input_rows\":251,\"accepted\":240,\"quarantined\":5,\"conflicts\":2,\"duplicates\":4,\"late_but_accepted\":2,\"firmware_v2_rows\":124,\"all_files_reconciled\":true,\"files\":[\"incident.csv\",\"incident.jsonl\"],\"high_latency_events\":11,\"affected_devices\":11,\"affected_regions\":[\"Chennai\",\"Mumbai\"],\"max_z\":17.68,\"example_high_latency_event\":\"csv-incident-0004\",\"reasons\":[\"INVALID_LATENCY\",\"MALFORMED_JSON\",\"MISSING_DEVICE_ID\",\"SAME_KEY_DIFFERENT_PAYLOAD\",\"SAME_KEY_SAME_PAYLOAD\"]}",
+      "explanation": "What happened: 251 records were received. 240 were accepted and 11 were held back (5 quarantined, 4 duplicates, 2 conflicts). Held-back reasons were invalid latency values, unreadable JSON, missing device IDs, repeated records with identical content, and records sharing an ID but with different content. 2 late-arriving readings were accepted, not held back.\n\nBusiness impact: 11 high-latency events occurred across 11 devices in Chennai and Mumbai (max z-score 17.68; example: csv-incident-0004). These are valid readings of slow playback, not data errors.\n\nData safety: All files (incident.csv and incident.jsonl) reconciled. Held-back records were set aside for review, not loaded or deleted.\n\nRecommended next action: An analyst should review the 11 held-back records, starting with the 2 conflicts, before deciding how they are handled."
+    }
+  ],
+  "reviews": [
+    {
+      "action_id": "a0d75804-5817-40ef-b665-2e80520e4492",
+      "requested_at": "2026-12-19T07:51:48.335Z",
+      "mode": "DRY_RUN",
+      "outcome": "RECORDED_NO_TELEMETRY_CHANGE",
+      "record_id": "109144b91e5f4cd83fd07f3f148099e85c93219bc99a92212698dc84b778625a",
+      "same_user": "true"
+    }
+  ],
+  "integrity": [
+    {
+      "n": "1440",
+      "unique_keys": "1440",
+      "late": "2",
+      "buffer_ms": "27220.0",
+      "csv_rows": "720",
+      "json_rows": "720"
+    }
+  ],
+  "registry": [
+    {
+      "source": "csv",
+      "provider_name": "Provider A - Smart-TV player export",
+      "file_format": "CSV",
+      "owner_team": "Device Partner Ops"
+    },
+    {
+      "source": "jsonl",
+      "provider_name": "Provider B - Streaming app event feed",
+      "file_format": "JSON Lines",
+      "owner_team": "Streaming App Team"
+    }
+  ]
+}

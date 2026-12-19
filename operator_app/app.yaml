@@ -1,0 +1,19 @@
+command:
+  - streamlit
+  - run
+  - app.py
+env:
+  - name: SQL_WAREHOUSE_ID
+    value: "8616c885dea35031"
+  - name: SQL_HOSTNAME
+    value: "dbc-a1adf718-02a7.cloud.databricks.com"
+  - name: DATA_CATALOG
+    value: "gurram_charan"
+  - name: AI_MODEL
+    value: "system.ai.claude-sonnet-5-5"
+  - name: DASHBOARD_URL
+    value: "https://diggibyte.databricks.com/dashboardsv3/01f1fb7339241843a305e82cdc631b4f/published?o=7474644116043573"
+  - name: JOB_URL
+    value: "https://diggibyte.databricks.com/jobs/758767151781526?o=7474644116043573"
+  - name: NOTEBOOK_URL
+    value: "https://diggibyte.databricks.com/editor/notebooks/3902531701020608?o=7474644116043573"

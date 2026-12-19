@@ -1,0 +1,34 @@
+[
+  {
+    "batch": "baseline",
+    "source": "csv",
+    "file_name": "baseline.csv",
+    "arrived_at": "2026-12-19T05:50:00+00:00",
+    "expected_rows": 600,
+    "file_id": "77b81aece2a7240d4937413c22cf47944629362c0a137b0ebf0e5d0a766fb196"
+  },
+  {
+    "batch": "incident",
+    "source": "csv",
+    "file_name": "incident.csv",
+    "arrived_at": "2026-12-19T06:10:00+00:00",
+    "expected_rows": 125,
+    "file_id": "00f66587a3bede9a789b1645d2c2b5fd1755478258a964b3f7163b2ecdedec31"
+  },
+  {
+    "batch": "baseline",
+    "source": "jsonl",
+    "file_name": "baseline.jsonl",
+    "arrived_at": "2026-12-19T05:50:00+00:00",
+    "expected_rows": 600,
+    "file_id": "c8f469d567b56807c08fd16063c88b68b1595fc6404c4fdf1b08ae5eaadef8f9"
+  },
+  {
+    "batch": "incident",
+    "source": "jsonl",
+    "file_name": "incident.jsonl",
+    "arrived_at": "2026-12-19T06:10:00+00:00",
+    "expected_rows": 126,
+    "file_id": "4096a41d29cb6c4da0bd343f506407735b6c1edd65bcbfc5353aae77fd083964"
+  }
+]

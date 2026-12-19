@@ -1,0 +1,9 @@
+# Local/tooling
+.databricks/
+.venv/
+.deps/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+~$*.pptx

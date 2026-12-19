@@ -1,0 +1,87 @@
+resources:
+  pipelines:
+    playback_transform:
+      name: DE-053 | Playback Control | ETL
+      catalog: ${var.catalog}
+      schema: bronze
+      serverless: true
+      continuous: false
+      development: false
+      edition: ADVANCED
+      event_log:
+        catalog: ${var.catalog}
+        schema: ops
+        name: pipeline_event_log
+      libraries:
+        - file:
+            path: ../bundle_build/transform.sql
+  jobs:
+    playback:
+      name: DE-053 | Playback Control | Job
+      description: >-
+        End-to-end IoT telemetry lakehouse. Parameter batch = baseline, incident or missing.
+        ingest -> transform (Lakeflow pipeline) -> quality gate and publish Gold -> AI brief.
+        The failure task runs only when an earlier task fails and records the failure category.
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tags:
+        challenge: DE-053
+        domain: media
+      parameters:
+        - name: batch
+          default: incident
+      tasks:
+        - task_key: ingest
+          description: Log the run, check the source contract and copy new files into bronze.raw_files (idempotent by SHA-256).
+          timeout_seconds: 900
+          sql_task: &sql
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../bundle_build/ingest.sql
+              source: WORKSPACE
+            parameters:
+              rid: "{{job.run_id}}"
+              batch: "{{job.parameters.batch}}"
+        - task_key: transform
+          description: Lakeflow pipeline. Bronze lines per provider, Silver validation and conformance, Gold staging.
+          depends_on:
+            - task_key: ingest
+          timeout_seconds: 900
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.playback_transform.id}
+            full_refresh: false
+        - task_key: publish
+          description: Quality gate (reconciliation, uniqueness, Gold = Silver), anomaly scoring, then publish Gold.
+          depends_on:
+            - task_key: transform
+          timeout_seconds: 900
+          sql_task:
+            <<: *sql
+            file:
+              path: ../bundle_build/publish.sql
+              source: WORKSPACE
+        - task_key: explain
+          description: Build compact evidence and generate one grounded AI incident brief per new evidence.
+          depends_on:
+            - task_key: publish
+          timeout_seconds: 900
+          sql_task:
+            <<: *sql
+            file:
+              path: ../bundle_build/explain.sql
+              source: WORKSPACE
+        - task_key: failure
+          description: Runs only if an earlier task failed. Marks the run FAILED with a category in ops.pipeline_run_log.
+          run_if: AT_LEAST_ONE_FAILED
+          depends_on:
+            - task_key: ingest
+            - task_key: transform
+            - task_key: publish
+            - task_key: explain
+          timeout_seconds: 900
+          sql_task:
+            <<: *sql
+            file:
+              path: ../bundle_build/failure.sql
+              source: WORKSPACE

@@ -1,0 +1,2509 @@
+{
+  "datasets": [
+    {
+      "name": "k_received",
+      "displayName": "Lines received",
+      "queryLines": [
+        "SELECT (SELECT count(*) FROM gurram_charan.bronze.csv_feed_lines)+(SELECT count(*) FROM gurram_charan.bronze.json_feed_lines) AS value"
+      ]
+    },
+    {
+      "name": "k_trusted",
+      "displayName": "Trusted readings",
+      "queryLines": [
+        "SELECT sum(events) AS value FROM gurram_charan.gold.playback_health_hourly"
+      ]
+    },
+    {
+      "name": "k_held",
+      "displayName": "Held back for review",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.ops.exception_queue"
+      ]
+    },
+    {
+      "name": "k_slow",
+      "displayName": "Unusually slow readings",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.gold.latency_anomaly_scores WHERE prediction='HIGH'"
+      ]
+    },
+    {
+      "name": "k_files",
+      "displayName": "Files reconciled",
+      "queryLines": [
+        "SELECT count_if(reconciled) AS value FROM gurram_charan.ops.file_reconciliation"
+      ]
+    },
+    {
+      "name": "k_dq",
+      "displayName": "Quality checks failed",
+      "queryLines": [
+        "SELECT count_if(status='FAIL') AS value FROM gurram_charan.ops.dq_check_results"
+      ]
+    },
+    {
+      "name": "c_p95",
+      "displayName": "Playback delay by region \u00b7 latest event hour",
+      "queryLines": [
+        "SELECT region, round(p95_ms, 1) AS p95_latency_ms FROM gurram_charan.gold.playback_health_hourly WHERE event_hour=(SELECT max(event_hour) FROM gurram_charan.gold.playback_health_hourly)"
+      ]
+    },
+    {
+      "name": "c_stalls",
+      "displayName": "Stalled devices by region \u00b7 latest event hour",
+      "queryLines": [
+        "SELECT region, stalled_devices FROM gurram_charan.gold.playback_health_hourly WHERE event_hour=(SELECT max(event_hour) FROM gurram_charan.gold.playback_health_hourly)"
+      ]
+    },
+    {
+      "name": "c_provider_mix",
+      "displayName": "Trusted readings by provider and region",
+      "queryLines": [
+        "SELECT region, 'Provider A (CSV)' AS provider, sum(csv_events) AS readings FROM gurram_charan.gold.playback_health_hourly GROUP BY region\n        UNION ALL SELECT region, 'Provider B (JSON)', sum(json_events) FROM gurram_charan.gold.playback_health_hourly GROUP BY region"
+      ]
+    },
+    {
+      "name": "c_trend",
+      "displayName": "Readings per hour by region",
+      "queryLines": [
+        "SELECT event_hour, region, events FROM gurram_charan.gold.playback_health_hourly"
+      ]
+    },
+    {
+      "name": "t_brief",
+      "displayName": "\ud83e\udd16 AI incident brief \u00b7 advisory, a human decides",
+      "queryLines": [
+        "SELECT explanation, run_id, model, created_at FROM gurram_charan.ops.ai_incident_briefs ORDER BY created_at DESC LIMIT 1"
+      ]
+    },
+    {
+      "name": "k_runs",
+      "displayName": "Job runs",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.ops.pipeline_run_log "
+      ]
+    },
+    {
+      "name": "k_clean",
+      "displayName": "Published",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.ops.pipeline_run_log WHERE status IN ('SUCCESS','WITH_EXCEPTIONS')"
+      ]
+    },
+    {
+      "name": "k_failed",
+      "displayName": "Stopped safely",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.ops.pipeline_run_log WHERE status='FAILED'"
+      ]
+    },
+    {
+      "name": "k_replays",
+      "displayName": "Safe replays",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.ops.pipeline_run_log WHERE new_files=0"
+      ]
+    },
+    {
+      "name": "c_outcomes",
+      "displayName": "Run outcomes",
+      "queryLines": [
+        "SELECT status, count(*) AS runs FROM gurram_charan.ops.pipeline_run_log GROUP BY status"
+      ]
+    },
+    {
+      "name": "t_runs",
+      "displayName": "Run history \u00b7 newest first",
+      "queryLines": [
+        "SELECT started_at, batch, status, stage, coalesce(category, '-') AS category, input_rows, accepted,\n          quarantined + duplicates + conflicts AS held_back, coalesce(new_files, 0) AS new_files, run_id\n          FROM gurram_charan.ops.pipeline_run_log ORDER BY started_at DESC LIMIT 15"
+      ]
+    },
+    {
+      "name": "c_file_outcomes",
+      "displayName": "Where every line of every file went",
+      "queryLines": [
+        "SELECT file_name, 'Accepted' AS outcome, accepted AS lines FROM gurram_charan.ops.file_reconciliation\n        UNION ALL SELECT file_name, 'Quarantined', quarantined FROM gurram_charan.ops.file_reconciliation\n        UNION ALL SELECT file_name, 'Exact repeat', duplicates FROM gurram_charan.ops.file_reconciliation\n        UNION ALL SELECT file_name, 'Conflicting repeat', conflicts FROM gurram_charan.ops.file_reconciliation"
+      ]
+    },
+    {
+      "name": "t_files",
+      "displayName": "File reconciliation \u00b7 nothing lost, nothing double counted",
+      "queryLines": [
+        "SELECT file_name, source, batch, expected_rows, observed, accepted, quarantined, duplicates, conflicts,\n          late_rows, firmware_rows, reconciled FROM gurram_charan.ops.file_reconciliation ORDER BY file_name"
+      ]
+    },
+    {
+      "name": "t_dq",
+      "displayName": "Data-quality scorecard \u00b7 9 checks",
+      "queryLines": [
+        "SELECT CASE status WHEN 'PASS' THEN '\ud83d\udfe2 PASS' WHEN 'WARN' THEN '\ud83d\udfe0 WARN' ELSE '\ud83d\udd34 FAIL' END AS result,\n          check_type, check_name, records_affected, meaning FROM gurram_charan.ops.dq_check_results ORDER BY check_order"
+      ]
+    },
+    {
+      "name": "c_reasons",
+      "displayName": "Held-back records by reason",
+      "queryLines": [
+        "SELECT plain_english AS reason_text, reason, severity, count(*) AS records FROM gurram_charan.ops.exception_queue GROUP BY ALL"
+      ]
+    },
+    {
+      "name": "t_queue",
+      "displayName": "Exception queue \u00b7 highest priority first",
+      "queryLines": [
+        "SELECT severity, CASE disposition WHEN 'QUARANTINED' THEN 'Needs correction' WHEN 'DUPLICATE' THEN 'Exact repeat'\n          ELSE 'Conflicting repeat' END AS type, concat(file_name, ':', line_number) AS source_line, plain_english,\n          suggested_action, owner_team, raw_line FROM gurram_charan.ops.exception_queue ORDER BY priority_rank, file_name, line_number"
+      ]
+    },
+    {
+      "name": "k_alerts",
+      "displayName": "Slow-playback alerts",
+      "queryLines": [
+        "SELECT count(*) AS value FROM gurram_charan.gold.latency_anomaly_scores WHERE prediction='HIGH'"
+      ]
+    },
+    {
+      "name": "k_precision",
+      "displayName": "Precision",
+      "queryLines": [
+        "SELECT round(100*precision_score, 1) AS value FROM gurram_charan.gold.anomaly_model_evaluation"
+      ]
+    },
+    {
+      "name": "k_recall",
+      "displayName": "Recall",
+      "queryLines": [
+        "SELECT round(100*recall_score, 1) AS value FROM gurram_charan.gold.anomaly_model_evaluation"
+      ]
+    },
+    {
+      "name": "k_false",
+      "displayName": "False alarms",
+      "queryLines": [
+        "SELECT fp AS value FROM gurram_charan.gold.anomaly_model_evaluation"
+      ]
+    },
+    {
+      "name": "c_z",
+      "displayName": "How unusual each alert is (z-score)",
+      "queryLines": [
+        "SELECT concat(device_id, ' \u00b7 ', event_id) AS reading, round(z_score, 1) AS z_score, region\n        FROM gurram_charan.gold.latency_anomaly_scores WHERE prediction='HIGH'"
+      ]
+    },
+    {
+      "name": "t_confusion",
+      "displayName": "Accuracy check on 240 held-out readings",
+      "queryLines": [
+        "SELECT 'Truly slow' AS actual, tp AS flagged_slow, fn AS not_flagged FROM gurram_charan.gold.anomaly_model_evaluation\n          UNION ALL SELECT 'Truly normal', fp, tn FROM gurram_charan.gold.anomaly_model_evaluation"
+      ]
+    },
+    {
+      "name": "t_alerts",
+      "displayName": "Alert evidence \u00b7 actual vs normal",
+      "queryLines": [
+        "SELECT device_id, region, source, round(latency_ms) AS latency_ms, round(mean_ms, 1) AS typical_ms,\n          round(sd_ms, 1) AS spread_ms, round(z_score, 1) AS z_score FROM gurram_charan.gold.latency_anomaly_scores\n          WHERE prediction='HIGH' ORDER BY z_score DESC"
+      ]
+    },
+    {
+      "name": "t_evidence",
+      "displayName": "Exact evidence the AI was given",
+      "queryLines": [
+        "SELECT run_id, model, evidence FROM gurram_charan.ops.ai_incident_briefs ORDER BY created_at DESC LIMIT 5"
+      ]
+    },
+    {
+      "name": "t_audit",
+      "displayName": "Operator review audit trail",
+      "queryLines": [
+        "SELECT requested_at, requested_by, record_id, mode, outcome FROM gurram_charan.ops.operator_action_audit\n          ORDER BY requested_at DESC LIMIT 20"
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#EEF2F7",
+        "dark": "#0F172A"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#1E293B"
+      },
+      "widgetBorderColor": {
+        "light": "#DDE3EA",
+        "dark": "#334155"
+      },
+      "fontColor": {
+        "light": "#0F172A",
+        "dark": "#E2E8F0"
+      },
+      "selectionColor": {
+        "light": "#0D9488",
+        "dark": "#5EEAD4"
+      },
+      "visualizationColors": [
+        "#0D9488",
+        "#2563EB",
+        "#D97706",
+        "#DC2626",
+        "#7C3AED",
+        "#64748B",
+        "#0891B2",
+        "#CA8A04"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "widgetCornerRadius": 10
+    }
+  },
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "1 \u00b7 Executive overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "t_overview",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# \ud83d\udcfa Playback Control \u00b7 Media IoT Telemetry\n",
+                "Two device providers (**Provider A: Smart-TV CSV export**, **Provider B: streaming-app JSON feed**) send playback readings. The platform keeps the originals (**Bronze**), checks every line (**Silver**) and publishes a trusted regional scorecard (**Gold**) only after a quality gate passes. All data is synthetic. Times are UTC.\n",
+                "**Next step:** investigate held-back lines in the [Exception desk app](https://de053-gurram-playback-control-7474644116043573.aws.databricksapps.com) \u00b7 run the pipeline from the [Lakeflow job](https://diggibyte.databricks.com/jobs/758767151781526?o=7474644116043573) \u00b7 trace a record in the [notebook](https://diggibyte.databricks.com/editor/notebooks/3902531701020608?o=7474644116043573)"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_received",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_received",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Lines received",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#0B1F33",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Lines received",
+                "showTitle": true,
+                "description": "Every source line from both providers, kept in Bronze",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_trusted",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_trusted",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Trusted readings",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#16A34A",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Trusted readings",
+                "showTitle": true,
+                "description": "Validated, de-duplicated, published to Gold",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_held",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_held",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Held back for review",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#D97706",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Held back for review",
+                "showTitle": true,
+                "description": "Kept aside with a reason. Not lost, not loaded",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_slow",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_slow",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Unusually slow readings",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#DC2626",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Unusually slow readings",
+                "showTitle": true,
+                "description": "Valid readings > 3 standard deviations slower than normal",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_files",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_files",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Files reconciled",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#2563EB",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Files reconciled",
+                "showTitle": true,
+                "description": "Out of 4 files: promised rows = lines read = accepted + held back",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_dq",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_dq",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Quality checks failed",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#0D9488",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Quality checks failed",
+                "showTitle": true,
+                "description": "Out of 9 checks. 0 = nothing blocked publication. See page 3",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_p95",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_p95",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    },
+                    {
+                      "name": "p95_latency_ms",
+                      "expression": "`p95_latency_ms`"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "p95_latency_ms",
+                  "displayName": "P95 latency (ms)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Chennai",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "Mumbai",
+                        "color": "#0D9488"
+                      },
+                      {
+                        "value": "Delhi",
+                        "color": "#2563EB"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Playback delay by region \u00b7 latest event hour",
+                "showTitle": true,
+                "description": "P95 latency: 95% of readings were faster than this. Higher = worse viewing experience",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_stalls",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_stalls",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    },
+                    {
+                      "name": "stalled_devices",
+                      "expression": "`stalled_devices`"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "stalled_devices",
+                  "displayName": "Stalled devices",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Chennai",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "Mumbai",
+                        "color": "#0D9488"
+                      },
+                      {
+                        "value": "Delhi",
+                        "color": "#2563EB"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Stalled devices by region \u00b7 latest event hour",
+                "showTitle": true,
+                "description": "Devices that buffered for 500 ms or more. This is where viewers are suffering",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_provider_mix",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_provider_mix",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    },
+                    {
+                      "name": "readings",
+                      "expression": "`readings`"
+                    },
+                    {
+                      "name": "provider",
+                      "expression": "`provider`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "readings",
+                  "displayName": "Trusted readings",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "provider",
+                  "displayName": "Provider",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Provider A (CSV)",
+                        "color": "#0D9488"
+                      },
+                      {
+                        "value": "Provider B (JSON)",
+                        "color": "#7C3AED"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Trusted readings by provider and region",
+                "showTitle": true,
+                "description": "Both providers feed one scorecard. Gold still shows who contributed what",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_trend",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "event_hour",
+                      "expression": "`event_hour`"
+                    },
+                    {
+                      "name": "events",
+                      "expression": "`events`"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "event_hour",
+                  "displayName": "Event hour (UTC)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "events",
+                  "displayName": "Trusted readings",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Chennai",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "Mumbai",
+                        "color": "#0D9488"
+                      },
+                      {
+                        "value": "Delhi",
+                        "color": "#2563EB"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Readings per hour by region",
+                "showTitle": true,
+                "description": "Volume of trusted readings in each UTC event hour. Late arrivals are counted in the hour they happened",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 7,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_brief",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_brief",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "explanation",
+                      "expression": "`explanation`"
+                    },
+                    {
+                      "name": "run_id",
+                      "expression": "`run_id`"
+                    },
+                    {
+                      "name": "model",
+                      "expression": "`model`"
+                    },
+                    {
+                      "name": "created_at",
+                      "expression": "`created_at`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "explanation",
+                    "displayName": "Brief"
+                  },
+                  {
+                    "fieldName": "run_id",
+                    "displayName": "Job run"
+                  },
+                  {
+                    "fieldName": "model",
+                    "displayName": "Model"
+                  },
+                  {
+                    "fieldName": "created_at",
+                    "displayName": "Written at (UTC)"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "\ud83e\udd16 AI incident brief \u00b7 advisory, a human decides",
+                "showTitle": true,
+                "description": "Written by the approved model from stored run evidence (counts and codes only, no raw data)",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 12,
+            "width": 5,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "health",
+      "displayName": "2 \u00b7 Pipeline health",
+      "layout": [
+        {
+          "widget": {
+            "name": "t_health",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## \u2699\ufe0f Pipeline health \u00b7 did every run behave safely?\n",
+                "Each job run: **ingest** (check delivery, copy new files) \u2192 **transform** (Lakeflow pipeline) \u2192 **publish** (quality gate, then Gold) \u2192 **explain** (AI brief). If any step fails, the run stops, the failure is categorised, and the **previous Gold stays published**. A replay adds **0 new files**, so nothing is counted twice."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_runs",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_runs",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Job runs",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#0B1F33",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Job runs",
+                "showTitle": true,
+                "description": "All runs recorded in the run log",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_clean",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_clean",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Published",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#16A34A",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Published",
+                "showTitle": true,
+                "description": "Clean or with issues held back",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_failed",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_failed",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Stopped safely",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#DC2626",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Stopped safely",
+                "showTitle": true,
+                "description": "Failed runs. Nothing was published",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_replays",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_replays",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Safe replays",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#2563EB",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Safe replays",
+                "showTitle": true,
+                "description": "Re-runs that found 0 new files",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_outcomes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_outcomes",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "runs",
+                      "expression": "`runs`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "status",
+                  "displayName": "Outcome",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "runs",
+                  "displayName": "Runs",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "status",
+                  "displayName": "Outcome",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "SUCCESS",
+                        "color": "#16A34A"
+                      },
+                      {
+                        "value": "WITH_EXCEPTIONS",
+                        "color": "#D97706"
+                      },
+                      {
+                        "value": "FAILED",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "CANCELLED",
+                        "color": "#64748B"
+                      },
+                      {
+                        "value": "RUNNING",
+                        "color": "#2563EB"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Run outcomes",
+                "showTitle": true,
+                "description": "SUCCESS = clean \u00b7 WITH_EXCEPTIONS = published, issues held back \u00b7 FAILED = stopped safely",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_runs",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_runs",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "started_at",
+                      "expression": "`started_at`"
+                    },
+                    {
+                      "name": "batch",
+                      "expression": "`batch`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "input_rows",
+                      "expression": "`input_rows`"
+                    },
+                    {
+                      "name": "accepted",
+                      "expression": "`accepted`"
+                    },
+                    {
+                      "name": "held_back",
+                      "expression": "`held_back`"
+                    },
+                    {
+                      "name": "new_files",
+                      "expression": "`new_files`"
+                    },
+                    {
+                      "name": "run_id",
+                      "expression": "`run_id`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "started_at",
+                    "displayName": "Started (UTC)"
+                  },
+                  {
+                    "fieldName": "batch",
+                    "displayName": "Batch"
+                  },
+                  {
+                    "fieldName": "status",
+                    "displayName": "Outcome"
+                  },
+                  {
+                    "fieldName": "stage",
+                    "displayName": "Stage reached"
+                  },
+                  {
+                    "fieldName": "category",
+                    "displayName": "Category"
+                  },
+                  {
+                    "fieldName": "input_rows",
+                    "displayName": "Lines in"
+                  },
+                  {
+                    "fieldName": "accepted",
+                    "displayName": "Accepted"
+                  },
+                  {
+                    "fieldName": "held_back",
+                    "displayName": "Held back"
+                  },
+                  {
+                    "fieldName": "new_files",
+                    "displayName": "New files"
+                  },
+                  {
+                    "fieldName": "run_id",
+                    "displayName": "Job run ID"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Run history \u00b7 newest first",
+                "showTitle": true,
+                "description": "Stage = last step reached. Category explains why a run failed or had exceptions",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 6,
+            "width": 8,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_file_outcomes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_file_outcomes",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "file_name",
+                      "expression": "`file_name`"
+                    },
+                    {
+                      "name": "lines",
+                      "expression": "`lines`"
+                    },
+                    {
+                      "name": "outcome",
+                      "expression": "`outcome`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "file_name",
+                  "displayName": "File",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "lines",
+                  "displayName": "Lines",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "outcome",
+                  "displayName": "Outcome",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Accepted",
+                        "color": "#16A34A"
+                      },
+                      {
+                        "value": "Quarantined",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "Exact repeat",
+                        "color": "#D97706"
+                      },
+                      {
+                        "value": "Conflicting repeat",
+                        "color": "#7C3AED"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Where every line of every file went",
+                "showTitle": true,
+                "description": "Each delivered file split into outcomes. Bars add up to the rows the provider promised",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_files",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_files",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "file_name",
+                      "expression": "`file_name`"
+                    },
+                    {
+                      "name": "source",
+                      "expression": "`source`"
+                    },
+                    {
+                      "name": "batch",
+                      "expression": "`batch`"
+                    },
+                    {
+                      "name": "expected_rows",
+                      "expression": "`expected_rows`"
+                    },
+                    {
+                      "name": "observed",
+                      "expression": "`observed`"
+                    },
+                    {
+                      "name": "accepted",
+                      "expression": "`accepted`"
+                    },
+                    {
+                      "name": "quarantined",
+                      "expression": "`quarantined`"
+                    },
+                    {
+                      "name": "duplicates",
+                      "expression": "`duplicates`"
+                    },
+                    {
+                      "name": "conflicts",
+                      "expression": "`conflicts`"
+                    },
+                    {
+                      "name": "late_rows",
+                      "expression": "`late_rows`"
+                    },
+                    {
+                      "name": "firmware_rows",
+                      "expression": "`firmware_rows`"
+                    },
+                    {
+                      "name": "reconciled",
+                      "expression": "`reconciled`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "file_name",
+                    "displayName": "File"
+                  },
+                  {
+                    "fieldName": "source",
+                    "displayName": "Provider"
+                  },
+                  {
+                    "fieldName": "batch",
+                    "displayName": "Batch"
+                  },
+                  {
+                    "fieldName": "expected_rows",
+                    "displayName": "Promised"
+                  },
+                  {
+                    "fieldName": "observed",
+                    "displayName": "Read"
+                  },
+                  {
+                    "fieldName": "accepted",
+                    "displayName": "Accepted"
+                  },
+                  {
+                    "fieldName": "quarantined",
+                    "displayName": "Quarantined"
+                  },
+                  {
+                    "fieldName": "duplicates",
+                    "displayName": "Repeats"
+                  },
+                  {
+                    "fieldName": "conflicts",
+                    "displayName": "Conflicts"
+                  },
+                  {
+                    "fieldName": "late_rows",
+                    "displayName": "Late (accepted)"
+                  },
+                  {
+                    "fieldName": "firmware_rows",
+                    "displayName": "New firmware field"
+                  },
+                  {
+                    "fieldName": "reconciled",
+                    "displayName": "Reconciled"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "File reconciliation \u00b7 nothing lost, nothing double counted",
+                "showTitle": true,
+                "description": "reconciled = true when promised rows = lines read = accepted + quarantined + repeats, and Silver holds exactly the accepted rows",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 12,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "quality",
+      "displayName": "3 \u00b7 Data quality & exceptions",
+      "layout": [
+        {
+          "widget": {
+            "name": "t_quality",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## \u2705 Data quality \u00b7 what was checked, what was caught\n",
+                "**PASS** = clean \u00b7 **WARN** = bad records were caught and held back, trusted data is safe \u00b7 **FAIL** = the quality gate blocks publication. Rules and their plain-English meaning come from the config tables `ops.source_registry` and `ops.dq_rule_catalog`."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_dq",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_dq",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "result",
+                      "expression": "`result`"
+                    },
+                    {
+                      "name": "check_type",
+                      "expression": "`check_type`"
+                    },
+                    {
+                      "name": "check_name",
+                      "expression": "`check_name`"
+                    },
+                    {
+                      "name": "records_affected",
+                      "expression": "`records_affected`"
+                    },
+                    {
+                      "name": "meaning",
+                      "expression": "`meaning`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "result",
+                    "displayName": "Result"
+                  },
+                  {
+                    "fieldName": "check_type",
+                    "displayName": "Check type"
+                  },
+                  {
+                    "fieldName": "check_name",
+                    "displayName": "Question we ask"
+                  },
+                  {
+                    "fieldName": "records_affected",
+                    "displayName": "Records"
+                  },
+                  {
+                    "fieldName": "meaning",
+                    "displayName": "What it means"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Data-quality scorecard \u00b7 9 checks",
+                "showTitle": true,
+                "description": "Schema, completeness, validity, uniqueness, freshness and reconciliation",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 7,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_reasons",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_reasons",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "reason",
+                      "expression": "`reason`"
+                    },
+                    {
+                      "name": "records",
+                      "expression": "`records`"
+                    },
+                    {
+                      "name": "severity",
+                      "expression": "`severity`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "records",
+                  "displayName": "Records",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "reason",
+                  "displayName": "Reason code",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "severity",
+                  "displayName": "Severity",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "HIGH",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "MEDIUM",
+                        "color": "#D97706"
+                      },
+                      {
+                        "value": "LOW",
+                        "color": "#2563EB"
+                      },
+                      {
+                        "value": "INFO",
+                        "color": "#64748B"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Held-back records by reason",
+                "showTitle": true,
+                "description": "Colour = severity. HIGH needs the source owner; LOW is an exact repeat that was safely ignored",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 2,
+            "width": 5,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_queue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_queue",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "severity",
+                      "expression": "`severity`"
+                    },
+                    {
+                      "name": "type",
+                      "expression": "`type`"
+                    },
+                    {
+                      "name": "source_line",
+                      "expression": "`source_line`"
+                    },
+                    {
+                      "name": "plain_english",
+                      "expression": "`plain_english`"
+                    },
+                    {
+                      "name": "suggested_action",
+                      "expression": "`suggested_action`"
+                    },
+                    {
+                      "name": "owner_team",
+                      "expression": "`owner_team`"
+                    },
+                    {
+                      "name": "raw_line",
+                      "expression": "`raw_line`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "severity",
+                    "displayName": "Severity"
+                  },
+                  {
+                    "fieldName": "type",
+                    "displayName": "Type"
+                  },
+                  {
+                    "fieldName": "source_line",
+                    "displayName": "File:line"
+                  },
+                  {
+                    "fieldName": "plain_english",
+                    "displayName": "What is wrong"
+                  },
+                  {
+                    "fieldName": "suggested_action",
+                    "displayName": "Safe next step"
+                  },
+                  {
+                    "fieldName": "owner_team",
+                    "displayName": "Owner"
+                  },
+                  {
+                    "fieldName": "raw_line",
+                    "displayName": "Original line"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Exception queue \u00b7 highest priority first",
+                "showTitle": true,
+                "description": "Open the Exception desk app to inspect a line, ask the AI to explain it and record a review",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "anomalies",
+      "displayName": "4 \u00b7 Anomalies & AI",
+      "layout": [
+        {
+          "widget": {
+            "name": "t_anom",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## \ud83d\udcc8 Anomalies & AI \u00b7 explainable, measured, human-approved\n",
+                "**How the score works:** for each provider we learn normal latency from the baseline batch (mean and spread). A reading's **z-score** = (its latency \u2212 normal) \u00f7 spread. **Above 3 = unusually slow.** Synthetic labels are used only to measure accuracy, never to score. The AI brief summarises the evidence; an operator decides."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_alerts",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_alerts",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Slow-playback alerts",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#DC2626",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Slow-playback alerts",
+                "showTitle": true,
+                "description": "Valid readings with z-score above 3",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_precision",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_precision",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Precision",
+                  "formatTemplate": "{{ @formatted }}%",
+                  "style": {
+                    "bold": true,
+                    "color": "#16A34A",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Precision",
+                "showTitle": true,
+                "description": "Of the alerts raised, how many were real",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_recall",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_recall",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Recall",
+                  "formatTemplate": "{{ @formatted }}%",
+                  "style": {
+                    "bold": true,
+                    "color": "#16A34A",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "Recall",
+                "showTitle": true,
+                "description": "Of the real slow readings, how many we caught",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_k_false",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "k_false",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "False alarms",
+                  "formatTemplate": "{{ @formatted }}",
+                  "style": {
+                    "bold": true,
+                    "color": "#D97706",
+                    "fontSize": 34
+                  }
+                }
+              },
+              "frame": {
+                "title": "False alarms",
+                "showTitle": true,
+                "description": "Normal readings flagged by mistake",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_c_z",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c_z",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "reading",
+                      "expression": "`reading`"
+                    },
+                    {
+                      "name": "z_score",
+                      "expression": "`z_score`"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "z_score",
+                  "displayName": "z-score",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "reading",
+                  "displayName": "Device \u00b7 event",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Chennai",
+                        "color": "#DC2626"
+                      },
+                      {
+                        "value": "Mumbai",
+                        "color": "#0D9488"
+                      },
+                      {
+                        "value": "Delhi",
+                        "color": "#2563EB"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "position": "bottom"
+                  }
+                }
+              },
+              "frame": {
+                "title": "How unusual each alert is (z-score)",
+                "showTitle": true,
+                "description": "Bar = standard deviations slower than the provider's normal. Threshold is 3",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 7,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_confusion",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_confusion",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "actual",
+                      "expression": "`actual`"
+                    },
+                    {
+                      "name": "flagged_slow",
+                      "expression": "`flagged_slow`"
+                    },
+                    {
+                      "name": "not_flagged",
+                      "expression": "`not_flagged`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "actual",
+                    "displayName": "Reality"
+                  },
+                  {
+                    "fieldName": "flagged_slow",
+                    "displayName": "Flagged slow"
+                  },
+                  {
+                    "fieldName": "not_flagged",
+                    "displayName": "Not flagged"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Accuracy check on 240 held-out readings",
+                "showTitle": true,
+                "description": "Confusion matrix against the synthetic ground-truth labels",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 6,
+            "width": 5,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_alerts",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_alerts",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "device_id",
+                      "expression": "`device_id`"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    },
+                    {
+                      "name": "source",
+                      "expression": "`source`"
+                    },
+                    {
+                      "name": "latency_ms",
+                      "expression": "`latency_ms`"
+                    },
+                    {
+                      "name": "typical_ms",
+                      "expression": "`typical_ms`"
+                    },
+                    {
+                      "name": "spread_ms",
+                      "expression": "`spread_ms`"
+                    },
+                    {
+                      "name": "z_score",
+                      "expression": "`z_score`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "device_id",
+                    "displayName": "Device"
+                  },
+                  {
+                    "fieldName": "region",
+                    "displayName": "Region"
+                  },
+                  {
+                    "fieldName": "source",
+                    "displayName": "Provider"
+                  },
+                  {
+                    "fieldName": "latency_ms",
+                    "displayName": "Latency ms"
+                  },
+                  {
+                    "fieldName": "typical_ms",
+                    "displayName": "Typical ms"
+                  },
+                  {
+                    "fieldName": "spread_ms",
+                    "displayName": "Spread ms"
+                  },
+                  {
+                    "fieldName": "z_score",
+                    "displayName": "z"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Alert evidence \u00b7 actual vs normal",
+                "showTitle": true,
+                "description": "Typical = provider baseline mean. Spread = baseline standard deviation",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 9,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_evidence",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_evidence",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "run_id",
+                      "expression": "`run_id`"
+                    },
+                    {
+                      "name": "model",
+                      "expression": "`model`"
+                    },
+                    {
+                      "name": "evidence",
+                      "expression": "`evidence`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "run_id",
+                    "displayName": "Job run"
+                  },
+                  {
+                    "fieldName": "model",
+                    "displayName": "Model"
+                  },
+                  {
+                    "fieldName": "evidence",
+                    "displayName": "Evidence JSON"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Exact evidence the AI was given",
+                "showTitle": true,
+                "description": "Stored next to every brief so any statement can be checked. One model call per new evidence",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 7,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "w_t_audit",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "t_audit",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "requested_at",
+                      "expression": "`requested_at`"
+                    },
+                    {
+                      "name": "requested_by",
+                      "expression": "`requested_by`"
+                    },
+                    {
+                      "name": "record_id",
+                      "expression": "`record_id`"
+                    },
+                    {
+                      "name": "mode",
+                      "expression": "`mode`"
+                    },
+                    {
+                      "name": "outcome",
+                      "expression": "`outcome`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "requested_at",
+                    "displayName": "When (UTC)"
+                  },
+                  {
+                    "fieldName": "requested_by",
+                    "displayName": "Operator"
+                  },
+                  {
+                    "fieldName": "record_id",
+                    "displayName": "Record"
+                  },
+                  {
+                    "fieldName": "mode",
+                    "displayName": "Mode"
+                  },
+                  {
+                    "fieldName": "outcome",
+                    "displayName": "Outcome"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Operator review audit trail",
+                "showTitle": true,
+                "description": "Dry-run reviews from the app. Who reviewed what, when. No telemetry is ever changed",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 13,
+            "width": 5,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ]
+}

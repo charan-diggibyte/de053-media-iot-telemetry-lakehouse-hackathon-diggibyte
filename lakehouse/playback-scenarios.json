@@ -1,0 +1,223 @@
+{
+  "baseline": {
+    "ledger": {
+      "run_id": "189651503286880",
+      "batch": "baseline",
+      "started_at": "2026-12-19T07:16:03.184Z",
+      "finished_at": "2026-12-19T07:17:47.811Z",
+      "status": "SUCCESS",
+      "stage": "DONE",
+      "category": null,
+      "input_rows": "1200",
+      "accepted": "1200",
+      "quarantined": "0",
+      "duplicates": "0",
+      "conflicts": "0",
+      "new_files": "2",
+      "late_rows": "0",
+      "anomalies": "0"
+    },
+    "result": "SUCCESS",
+    "tasks": {
+      "publish": "SUCCESS",
+      "transform": "SUCCESS",
+      "ingest": "SUCCESS",
+      "explain": "SUCCESS",
+      "failure": "EXCLUDED"
+    }
+  },
+  "incident": {
+    "ledger": {
+      "run_id": "4195775028610",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:18:06.267Z",
+      "finished_at": "2026-12-19T07:20:09.854Z",
+      "status": "WITH_EXCEPTIONS",
+      "stage": "DONE",
+      "category": "SOURCE_DATA",
+      "input_rows": "251",
+      "accepted": "240",
+      "quarantined": "5",
+      "duplicates": "4",
+      "conflicts": "2",
+      "new_files": "2",
+      "late_rows": "2",
+      "anomalies": "11"
+    },
+    "result": "SUCCESS",
+    "tasks": {
+      "publish": "SUCCESS",
+      "transform": "SUCCESS",
+      "ingest": "SUCCESS",
+      "explain": "SUCCESS",
+      "failure": "EXCLUDED"
+    }
+  },
+  "missing": {
+    "ledger": {
+      "run_id": "54161258821909",
+      "batch": "missing",
+      "started_at": "2026-12-19T07:20:24.731Z",
+      "finished_at": "2026-12-19T07:20:29.732Z",
+      "status": "FAILED",
+      "stage": "INGEST",
+      "category": "MISSING_INPUT",
+      "input_rows": null,
+      "accepted": null,
+      "quarantined": null,
+      "duplicates": null,
+      "conflicts": null,
+      "new_files": null,
+      "late_rows": null,
+      "anomalies": null
+    },
+    "result": "SUCCESS_WITH_FAILURES",
+    "tasks": {
+      "publish": "UPSTREAM_FAILED",
+      "transform": "UPSTREAM_FAILED",
+      "ingest": "FAILED",
+      "explain": "UPSTREAM_FAILED",
+      "failure": "SUCCESS"
+    }
+  },
+  "replay": {
+    "ledger": {
+      "run_id": "862419340394449",
+      "batch": "incident",
+      "started_at": "2026-12-19T07:20:45.472Z",
+      "finished_at": "2026-12-19T07:22:17.456Z",
+      "status": "WITH_EXCEPTIONS",
+      "stage": "DONE",
+      "category": "SOURCE_DATA",
+      "input_rows": "251",
+      "accepted": "240",
+      "quarantined": "5",
+      "duplicates": "4",
+      "conflicts": "2",
+      "new_files": "0",
+      "late_rows": "2",
+      "anomalies": "11"
+    },
+    "result": "SUCCESS",
+    "tasks": {
+      "publish": "SUCCESS",
+      "transform": "SUCCESS",
+      "ingest": "SUCCESS",
+      "explain": "SUCCESS",
+      "failure": "EXCLUDED"
+    }
+  },
+  "last_good": {
+    "gold": [
+      {
+        "region": "Chennai",
+        "event_hour": "2026-12-19T05:00:00.000Z",
+        "events": "402",
+        "csv_events": "201",
+        "json_events": "201",
+        "devices": "100",
+        "avg_ms": "122.62",
+        "p95_ms": "160.0",
+        "late_events": "2",
+        "buffered_events": "139",
+        "stalled_devices": "0",
+        "total_buffer_ms": "4730.0",
+        "buffering_pct": "34.58"
+      },
+      {
+        "region": "Chennai",
+        "event_hour": "2026-12-19T06:00:00.000Z",
+        "events": "78",
+        "csv_events": "39",
+        "json_events": "39",
+        "devices": "78",
+        "avg_ms": "145.9",
+        "p95_ms": "314.74999999999994",
+        "late_events": "0",
+        "buffered_events": "36",
+        "stalled_devices": "10",
+        "total_buffer_ms": "9820.0",
+        "buffering_pct": "46.15"
+      },
+      {
+        "region": "Delhi",
+        "event_hour": "2026-12-19T05:00:00.000Z",
+        "events": "400",
+        "csv_events": "200",
+        "json_events": "200",
+        "devices": "100",
+        "avg_ms": "123.0",
+        "p95_ms": "162.0",
+        "late_events": "0",
+        "buffered_events": "144",
+        "stalled_devices": "0",
+        "total_buffer_ms": "5160.0",
+        "buffering_pct": "36.00"
+      },
+      {
+        "region": "Delhi",
+        "event_hour": "2026-12-19T06:00:00.000Z",
+        "events": "80",
+        "csv_events": "40",
+        "json_events": "40",
+        "devices": "80",
+        "avg_ms": "122.15",
+        "p95_ms": "158.0",
+        "late_events": "0",
+        "buffered_events": "31",
+        "stalled_devices": "0",
+        "total_buffer_ms": "1190.0",
+        "buffering_pct": "38.75"
+      },
+      {
+        "region": "Mumbai",
+        "event_hour": "2026-12-19T05:00:00.000Z",
+        "events": "400",
+        "csv_events": "200",
+        "json_events": "200",
+        "devices": "100",
+        "avg_ms": "122.95",
+        "p95_ms": "161.0",
+        "late_events": "0",
+        "buffered_events": "144",
+        "stalled_devices": "0",
+        "total_buffer_ms": "5490.0",
+        "buffering_pct": "36.00"
+      },
+      {
+        "region": "Mumbai",
+        "event_hour": "2026-12-19T06:00:00.000Z",
+        "events": "80",
+        "csv_events": "40",
+        "json_events": "40",
+        "devices": "80",
+        "avg_ms": "123.33",
+        "p95_ms": "160.05",
+        "late_events": "0",
+        "buffered_events": "25",
+        "stalled_devices": "0",
+        "total_buffer_ms": "830.0",
+        "buffering_pct": "31.25"
+      }
+    ],
+    "files": [
+      {
+        "file_id": "00f66587a3bede9a789b1645d2c2b5fd1755478258a964b3f7163b2ecdedec31"
+      },
+      {
+        "file_id": "4096a41d29cb6c4da0bd343f506407735b6c1edd65bcbfc5353aae77fd083964"
+      },
+      {
+        "file_id": "77b81aece2a7240d4937413c22cf47944629362c0a137b0ebf0e5d0a766fb196"
+      },
+      {
+        "file_id": "c8f469d567b56807c08fd16063c88b68b1595fc6404c4fdf1b08ae5eaadef8f9"
+      }
+    ],
+    "ai": [
+      {
+        "evidence_id": "3a842c3af47b03a0786a7f10d1a449ca9d5300b9c3f011e31ac3666e24772831"
+      }
+    ]
+  }
+}

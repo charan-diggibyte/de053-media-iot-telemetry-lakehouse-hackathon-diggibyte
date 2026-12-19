@@ -1,0 +1,6 @@
+{
+  "update_mask": "user_api_scopes",
+  "app": {
+    "user_api_scopes": ["sql"]
+  }
+}
